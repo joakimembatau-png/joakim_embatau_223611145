@@ -21,6 +21,7 @@ class AuthMiddleware
         }
         return $pl;
     }
+
     public static function admin(array $cfg)
     {
         $pl = self::user($cfg);

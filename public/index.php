@@ -6,7 +6,8 @@ spl_autoload_register(function($c){
 });
 $cfg = require __DIR__.'/../config/env.php';
 
-use Src\Helpers\Response; use Src\Middlewares\CorsMiddleware;
+use Src\Helpers\Response;
+use Src\Middlewares\CorsMiddleware;
 
 // CORS preflight early (OPTIONS)
 CorsMiddleware::handle($cfg);

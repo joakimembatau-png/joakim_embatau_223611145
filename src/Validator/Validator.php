@@ -46,11 +46,13 @@ class Validator
                     !filter_var($val, FILTER_VALIDATE_EMAIL)
                 )
                     $this->errors[$f][] = 'email';
-                    elseif ($rule == 'numeric' && $val !== null && !is_numeric($val)) {                     
-                    $this->errors[$f][] = 'numeric';                 
-                }                 
-                elseif ($rule == 'integer' && $val !== null && filter_var($val, FILTER_VALIDATE_INT) === false) {                     
-                    $this->errors[$f][] = 'integer';                 
+
+                elseif ($rule == 'numeric' && $val !== null && !is_numeric($val)) {
+                    $this->errors[$f][] = 'numeric';
+                }
+
+                elseif ($rule == 'integer' && $val !== null && filter_var($val, FILTER_VALIDATE_INT) === false) {
+                    $this->errors[$f][] = 'integer';
                 }
 
                 elseif (str_starts_with($rule, 'enum:')) {

@@ -1,11 +1,11 @@
 <?php
 $header = ['typ' => 'JWT', 'alg' => 'HS256'];
 $payload = [
-  'sub' => 2,
-  'name' => 'joakim',
-  'role' => 'admin',
-  'iat' => time(),
-  'exp' => time() + 1
+    'sub' => 2,
+    'name' => 'joakim',
+    'role' => 'admin',
+    'iat' => time(),
+    'exp' => time() + 1
 ];
 $secret = 'GROW_A_GARDEN_AND_STEAL_A_BRAINS';
 

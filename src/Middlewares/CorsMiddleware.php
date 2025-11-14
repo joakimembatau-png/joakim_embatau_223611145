@@ -1,12 +1,17 @@
 <?php
-namespace Src\Middlewares; class CorsMiddleware{
-    public static function handle(array $cfg){
+
+namespace Src\Middlewares;
+
+class CorsMiddleware
+{
+    public static function handle(array $cfg)
+    {
         $origin = $_SERVER['HTTP_ORIGIN'] ?? '*';
         $allowed = $cfg['app']['allowed_origins'] ?? [];
-        if ($allowed && in_array($origin,$allowed,true)) {
+        if ($allowed && in_array($origin, $allowed, true)) {
             header("Access-Control-Allow-Origin: $origin");
             header("Vary: Origin");
-        } else if (empty($allowed)) {
+        } elseif (empty($allowed)) {
             header("Access-Control-Allow-Origin: *");
         }
         header('Access-Control-Allow-Credentials: true');
